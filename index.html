@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soap. Biostimulator Kieswijzer</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">soap.</div>
+    <div class="staff-badge">No Trace Face® way</div>
+  </header>
+
+  <p class="kicker">Biostimulatie &amp; skinboosters</p>
+  <h1>Vind jouw <strong><em>perfecte match</em></strong>, in 2 klikken</h1>
+  <p class="lead">Twijfel je tussen onze biostimulators? Klik de skin concerns aan die jij herkent, en ontdek direct welke behandeling het beste bij je past. Altijd met een No Trace Face® resultaat: fris, uitgerust en 100% jezelf.</p>
+
+  <div class="disclaimer">
+    Deze kieswijzer geeft een richting op basis van jouw skin concerns. Je definitieve behandelplan bepaalt de arts altijd zelf, tijdens je gratis consult.
+  </div>
+
+  <div class="card">
+    <span class="step-label">Stap 1</span>
+    <h2>Wat wil je aanpakken?</h2>
+    <p class="step-hint">Selecteer één of meerdere skin concerns. Hoe meer je aanvinkt, hoe preciezer je match.</p>
+
+    <div id="pillContainer"></div>
+
+    <div class="action-row">
+      <button class="btn-primary" id="showResultsBtn" disabled>Bekijk mijn beste match</button>
+      <span class="count-badge" id="countBadge">0 concerns geselecteerd</span>
+    </div>
+  </div>
+
+  <div class="card" id="results">
+    <span class="step-label">Stap 2</span>
+    <div class="results-heading">
+      <h2>Dit is jouw beste match</h2>
+    </div>
+    <div id="topPickHolder"></div>
+    <div id="comboNoteHolder"></div>
+    <p class="group-title">Ook een goede match</p>
+    <div class="other-picks" id="otherPicksHolder"></div>
+    <div class="reset-row">
+      <button class="btn-secondary" id="resetBtn">Opnieuw beginnen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>De 4 behandelingen, kort en krachtig</summary>
+      <div class="ref-grid" id="refGrid"></div>
+    </details>
+    <details>
+      <summary>Volledige vergelijkingstabel</summary>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th>Behandeling</th><th>Werkt met</th><th>Hoofddoel</th></tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Score per skin concern</summary>
+      <div class="table-scroll">
+        <table class="compare" id="matrixTable">
+          <thead>
+            <tr><th>Skin concern</th><th>Rejuran®</th><th>Profhilo®</th><th>Profhilo® Structura</th><th>Sculptra®</th></tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+      <p class="legend">●●● sterk &nbsp; ●● matig &nbsp; ● licht &nbsp; n.v.t. = niet van toepassing</p>
+    </details>
+  </div>
+
+  <footer>soap. &middot; Biostimulatie &amp; Skinboosters &middot; <a href="https://atsoap.com/nl/injectables/biostimulatie-skinboosters" target="_blank" rel="noopener noreferrer">bekijk alle behandelingen</a></footer>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

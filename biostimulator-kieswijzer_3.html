@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soap. Biostimulator Kieswijzer</title>
+<style>
+  :root{
+    --cream:#FBF1E7;
+    --cream-dark:#F3E4D4;
+    --ink:#2B1810;
+    --ink-soft:#5C4A3E;
+    --line:#E6D6C3;
+    --repair:#ED9B5A;
+    --repair-soft:#FBE3CC;
+    --hydrate:#A9B7DC;
+    --hydrate-soft:#EDF0F9;
+    --restore:#7B4A34;
+    --restore-soft:#E9DCD3;
+    --rebuild:#2B1810;
+    --rebuild-soft:#DCD3CC;
+    --accent:#EFA05F;
+    --white:#FFFFFF;
+    --shadow: 0 6px 20px rgba(43,24,16,0.08);
+  }
+  *{box-sizing:border-box;}
+
+  /* ---------- Mobile-first base styles ---------- */
+
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+  }
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:18px 16px 56px;
+  }
+  header.top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .logo{
+    font-weight:800;
+    font-size:19px;
+    letter-spacing:0.5px;
+    color:var(--ink);
+  }
+  .staff-badge{
+    background:var(--ink);
+    color:var(--cream);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:5px 11px;
+    border-radius:20px;
+  }
+  .kicker{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--repair);
+    margin:0 0 6px;
+  }
+  h1{
+    font-size:clamp(24px,6vw,36px);
+    line-height:1.15;
+    margin:0 0 8px;
+  }
+  p.lead{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin:0 0 16px;
+    max-width:640px;
+  }
+  .disclaimer{
+    background:var(--cream-dark);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .card{
+    background:var(--white);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:18px 18px 20px;
+    margin-bottom:18px;
+  }
+  .step-label{
+    display:inline-block;
+    background:var(--accent);
+    color:var(--white);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    padding:5px 12px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+  h2{
+    font-size:19px;
+    margin:0 0 6px;
+  }
+  .step-hint{
+    color:var(--ink-soft);
+    font-size:14px;
+    margin:0 0 16px;
+  }
+  .group-title{
+    font-size:12.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink-soft);
+    margin:16px 0 8px;
+  }
+  .group-title:first-of-type{margin-top:4px;}
+  .pill-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .pill{
+    border:1.5px solid var(--line);
+    background:var(--cream);
+    color:var(--ink);
+    padding:10px 15px;
+    border-radius:24px;
+    font-size:14px;
+    cursor:pointer;
+    user-select:none;
+    transition:all .15s ease;
+  }
+  .pill:hover{
+    border-color:var(--accent);
+  }
+  .pill.selected{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--cream);
+    font-weight:600;
+  }
+  .pill.selected::before{
+    content:"✓ ";
+  }
+  .action-row{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    margin-top:18px;
+  }
+  .count-badge{
+    width:100%;
+    text-align:center;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  button{
+    font-family:inherit;
+    cursor:pointer;
+  }
+  .btn-primary{
+    width:100%;
+    background:var(--ink);
+    color:var(--cream);
+    border:none;
+    padding:14px 22px;
+    border-radius:30px;
+    font-size:15px;
+    font-weight:700;
+    transition:opacity .15s ease, transform .1s ease;
+  }
+  .btn-primary:disabled{
+    opacity:0.35;
+    cursor:not-allowed;
+  }
+  .btn-primary:not(:disabled):hover{
+    transform:translateY(-1px);
+  }
+  .btn-secondary{
+    width:100%;
+    background:transparent;
+    border:1.5px solid var(--line);
+    color:var(--ink);
+    padding:12px 22px;
+    border-radius:30px;
+    font-size:14.5px;
+    font-weight:600;
+    text-align:center;
+  }
+  .btn-secondary:hover{
+    border-color:var(--ink);
+  }
+  #results{
+    display:none;
+  }
+  .results-heading{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:4px;
+  }
+  .combo-note{
+    background:var(--repair-soft);
+    border:1px solid var(--repair);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:14px;
+    color:var(--ink);
+    margin:14px 0 4px;
+  }
+  .top-pick{
+    border-radius:14px;
+    padding:18px;
+    margin:16px 0 18px;
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+  }
+  .top-pick .tag{
+    display:inline-block;
+    background:rgba(255,255,255,0.22);
+    padding:4px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-bottom:10px;
+  }
+  .top-pick h3{
+    font-size:22px;
+    margin:0 0 4px;
+  }
+  .top-pick .works-with{
+    font-size:13.5px;
+    opacity:0.9;
+    margin-bottom:14px;
+  }
+  .top-pick .explain{
+    font-size:14.5px;
+    margin:0 0 14px;
+    max-width:640px;
+  }
+  .top-pick .result-box{
+    background:rgba(255,255,255,0.14);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:14px;
+    margin-bottom:14px;
+  }
+  .top-pick .result-box b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;opacity:0.85;margin-bottom:4px;}
+  .top-pick .cta-btn{
+    display:inline-block;
+    background:var(--white);
+    color:var(--ink);
+    font-weight:700;
+    font-size:14.5px;
+    padding:12px 22px;
+    border-radius:30px;
+    text-decoration:none;
+    margin-top:2px;
+  }
+  .other-card .cta-link{
+    display:inline-block;
+    margin-top:10px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ink);
+    text-decoration:underline;
+  }
+  footer a{
+    color:var(--ink-soft);
+  }
+  .matched-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:4px;
+  }
+  .matched-chip{
+    background:rgba(255,255,255,0.18);
+    padding:5px 11px;
+    border-radius:16px;
+    font-size:12.5px;
+  }
+  .other-picks{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  .other-card{
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    background:var(--cream);
+  }
+  .other-card .tag-dot{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .dot{
+    width:10px;height:10px;border-radius:50%;display:inline-block;
+  }
+  .other-card h4{
+    font-size:16px;
+    margin:0 0 6px;
+  }
+  .score-bar-track{
+    height:6px;
+    background:var(--line);
+    border-radius:4px;
+    overflow:hidden;
+    margin:8px 0 8px;
+  }
+  .score-bar-fill{
+    height:100%;
+    border-radius:4px;
+  }
+  .other-card p{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  details{
+    border-top:1px solid var(--line);
+    padding:14px 0;
+  }
+  details:first-of-type{border-top:none;padding-top:0;}
+  summary{
+    cursor:pointer;
+    font-weight:700;
+    font-size:14.5px;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{
+    content:"+";
+    font-size:20px;
+    color:var(--ink-soft);
+    flex-shrink:0;
+  }
+  details[open] summary::after{
+    content:"–";
+  }
+  .ref-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-top:14px;
+  }
+  .ref-card{
+    border-radius:14px;
+    padding:14px 16px;
+    color:var(--white);
+  }
+  .ref-card .tag{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    opacity:0.85;
+    display:block;
+    margin-bottom:2px;
+  }
+  .ref-card h5{
+    margin:0 0 8px;
+    font-size:16px;
+  }
+  .ref-card p{
+    font-size:12.5px;
+    margin:0 0 8px;
+    opacity:0.95;
+  }
+  .ref-card .works{
+    font-size:11.5px;
+    opacity:0.8;
+    border-top:1px solid rgba(255,255,255,0.25);
+    padding-top:8px;
+  }
+  .table-scroll{
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    margin-top:14px;
+  }
+  table.compare{
+    width:100%;
+    min-width:520px;
+    border-collapse:collapse;
+    font-size:13px;
+  }
+  #matrixTable{
+    min-width:640px;
+  }
+  table.compare th, table.compare td{
+    text-align:left;
+    padding:9px 10px;
+    border-bottom:1px solid var(--line);
+  }
+  table.compare th{
+    background:var(--cream-dark);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    color:var(--ink-soft);
+  }
+  table.compare td.dots{
+    letter-spacing:1px;
+    color:var(--accent);
+    font-weight:700;
+  }
+  .legend{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:10px;
+  }
+  footer{
+    text-align:center;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:26px;
+  }
+  .reset-row{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:16px;
+  }
+
+  /* ---------- Enhance for wider screens ---------- */
+
+  @media (min-width:481px){
+    .ref-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  @media (min-width:600px){
+    .wrap{padding:28px 20px 80px;}
+    header.top{margin-bottom:22px;}
+    .logo{font-size:20px;}
+    .staff-badge{font-size:11px;padding:6px 12px;}
+    p.lead{font-size:16px;margin-bottom:18px;}
+    .card{padding:24px 24px 26px;border-radius:18px;margin-bottom:22px;}
+    h2{font-size:21px;}
+    .step-hint{font-size:14.5px;margin-bottom:18px;}
+    .pill-grid{gap:10px;}
+    .pill{padding:10px 16px;font-size:14.5px;}
+    .action-row{flex-direction:row;align-items:center;gap:16px;margin-top:22px;}
+    .count-badge{width:auto;text-align:left;}
+    .btn-primary{width:auto;padding:13px 26px;}
+    .btn-secondary{width:auto;padding:11px 22px;}
+    .reset-row{justify-content:flex-end;}
+    .top-pick{padding:24px;border-radius:16px;margin:18px 0 20px;}
+    .top-pick h3{font-size:26px;}
+    .top-pick .works-with{font-size:14px;}
+    .top-pick .explain{font-size:15px;}
+    summary{font-size:15px;}
+  }
+
+  @media (min-width:721px){
+    .other-picks{grid-template-columns:repeat(3,1fr);gap:12px;}
+  }
+
+  @media (min-width:821px){
+    .ref-grid{grid-template-columns:repeat(4,1fr);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">soap.</div>
+    <div class="staff-badge">No Trace Face® way</div>
+  </header>
+
+  <p class="kicker">Biostimulatie &amp; skinboosters</p>
+  <h1>Vind jouw <strong><em>perfecte match</em></strong>, in 2 klikken</h1>
+  <p class="lead">Twijfel je tussen onze biostimulators? Klik de skin concerns aan die jij herkent, en ontdek direct welke behandeling het beste bij je past. Altijd met een No Trace Face® resultaat: fris, uitgerust en 100% jezelf.</p>
+
+  <div class="disclaimer">
+    Deze kieswijzer geeft een richting op basis van jouw skin concerns. Je definitieve behandelplan bepaalt de arts altijd zelf, tijdens je gratis consult.
+  </div>
+
+  <div class="card">
+    <span class="step-label">Stap 1</span>
+    <h2>Wat wil je aanpakken?</h2>
+    <p class="step-hint">Selecteer één of meerdere skin concerns. Hoe meer je aanvinkt, hoe preciezer je match.</p>
+
+    <div id="pillContainer"></div>
+
+    <div class="action-row">
+      <button class="btn-primary" id="showResultsBtn" disabled>Bekijk mijn beste match</button>
+      <span class="count-badge" id="countBadge">0 concerns geselecteerd</span>
+    </div>
+  </div>
+
+  <div class="card" id="results">
+    <span class="step-label">Stap 2</span>
+    <div class="results-heading">
+      <h2>Dit is jouw beste match</h2>
+    </div>
+    <div id="topPickHolder"></div>
+    <div id="comboNoteHolder"></div>
+    <p class="group-title">Ook een goede match</p>
+    <div class="other-picks" id="otherPicksHolder"></div>
+    <div class="reset-row">
+      <button class="btn-secondary" id="resetBtn">Opnieuw beginnen</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>De 4 behandelingen, kort en krachtig</summary>
+      <div class="ref-grid" id="refGrid"></div>
+    </details>
+    <details>
+      <summary>Volledige vergelijkingstabel</summary>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr><th>Behandeling</th><th>Werkt met</th><th>Hoofddoel</th></tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Score per skin concern</summary>
+      <div class="table-scroll">
+        <table class="compare" id="matrixTable">
+          <thead>
+            <tr><th>Skin concern</th><th>Rejuran®</th><th>Profhilo®</th><th>Profhilo® Structura</th><th>Sculptra®</th></tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+      <p class="legend">●●● sterk &nbsp; ●● matig &nbsp; ● licht &nbsp; n.v.t. = niet van toepassing</p>
+    </details>
+  </div>
+
+  <footer>soap. &middot; Biostimulatie &amp; Skinboosters &middot; <a href="https://atsoap.com/nl/injectables/biostimulatie-skinboosters" target="_blank" rel="noopener noreferrer">bekijk alle behandelingen</a></footer>
+
+</div>
+
+<script>
+const treatments = [
+  {
+    id:'rejuran', name:'Rejuran®', tag:'Repair', color:'#ED9B5A', soft:'#FBE3CC',
+    worksWith:'Polynucleotiden (PN)', mainGoal:'Huidherstel en huidverjonging',
+    explain:'Rejuran® herstelt je huid tot op celniveau. Poriën worden verfijnder, fijne lijntjes minder zichtbaar en de huid krijgt een gezondere, frissere uitstraling.',
+    result:'Een fijnere huidstructuur, kleinere poriën, een egalere teint en een sterkere, gezondere huid.'
+  },
+  {
+    id:'profhilo', name:'Profhilo®', tag:'Hydrate', color:'#8E9FCE', soft:'#EDF0F9',
+    worksWith:'Hyaluronzuur', mainGoal:'Hydratatie en huidkwaliteit',
+    explain:'Profhilo® is een krachtige hydrator die de vochtbalans herstelt en collageen en elastine stimuleert, voor een gladdere huid met meer glow.',
+    result:'Een intens gehydrateerde huid, meer glow, soepelere huid en verbeterde elasticiteit.'
+  },
+  {
+    id:'structura', name:'Profhilo® Structura', tag:'Restore', color:'#7B4A34', soft:'#E9DCD3',
+    worksWith:'Hyaluronzuur (specifieke samenstelling)', mainGoal:'Herstel van volumeverlies door vetweefselveroudering',
+    explain:'Profhilo® Structura herstelt volumeverlies door veroudering van het vetweefsel en geeft het gezicht weer ondersteuning.',
+    result:'Meer ondersteuning van het gezicht, een subtiele lift van wangen en kaaklijn en herstel van natuurlijke contouren.'
+  },
+  {
+    id:'sculptra', name:'Sculptra®', tag:'Rebuild', color:'#2B1810', soft:'#DCD3CC',
+    worksWith:'Poly-L-melkzuur (PLLA)', mainGoal:'Collageenopbouw en versteviging',
+    explain:'Sculptra® is de krachtigste collageenstimulator. Bouwt geleidelijk nieuw collageen op voor een steviger, voller en strakker gezicht.',
+    result:'Geleidelijke collageenopbouw, een stevigere huid, minder verslapping en langdurige verjonging.'
+  }
+];
+
+const concerns = [
+  {id:'doffe_huid', label:'Doffe huid', group:'Textuur & uitstraling', scores:{rejuran:2,profhilo:3,structura:2,sculptra:2}},
+  {id:'vermoeide_uitstraling', label:'Vermoeide uitstraling', group:'Textuur & uitstraling', scores:{rejuran:2,profhilo:3,structura:2,sculptra:2}},
+  {id:'grove_porien', label:'Grove poriën', group:'Textuur & uitstraling', scores:{rejuran:3,profhilo:2,structura:0,sculptra:0}},
+  {id:'acne_littekens', label:'Acne littekens', group:'Textuur & uitstraling', scores:{rejuran:3,profhilo:0,structura:0,sculptra:1}},
+  {id:'fijne_lijntjes', label:'Fijne lijntjes', group:'Textuur & uitstraling', scores:{rejuran:2,profhilo:2,structura:2,sculptra:2}},
+  {id:'droge_huid', label:'Droge huid', group:'Hydratatie & huidtype', scores:{rejuran:2,profhilo:3,structura:1,sculptra:0}},
+  {id:'dunne_kwetsbare_huid', label:'Dunne, kwetsbare huid', group:'Hydratatie & huidtype', scores:{rejuran:3,profhilo:2,structura:1,sculptra:0}},
+  {id:'verminderde_elasticiteit', label:'Verminderde elasticiteit', group:'Elasticiteit & verslapping', scores:{rejuran:2,profhilo:3,structura:2,sculptra:3}},
+  {id:'huidverslapping', label:'Huidverslapping', group:'Elasticiteit & verslapping', scores:{rejuran:1,profhilo:2,structura:3,sculptra:3}},
+  {id:'volumeverlies', label:'Verlies van gezichtsvolume', group:'Volume & contour', scores:{rejuran:0,profhilo:0,structura:3,sculptra:3}},
+  {id:'contour_kaaklijn', label:'Minder contour kaaklijn of wangen', group:'Volume & contour', scores:{rejuran:0,profhilo:0,structura:3,sculptra:3}},
+  {id:'preventief', label:'Preventieve anti aging', group:'Preventie', scores:{rejuran:2,profhilo:2,structura:1,sculptra:3}}
+];
+
+const BOOKING_URL = 'https://atsoap.com/nl/online-boeken?id=biostimulatie-skinbooster';
+
+const selected = new Set();
+
+function renderPills(){
+  const container = document.getElementById('pillContainer');
+  const groups = [...new Set(concerns.map(c=>c.group))];
+  container.innerHTML = groups.map(g=>{
+    const items = concerns.filter(c=>c.group===g);
+    return `<p class="group-title">${g}</p><div class="pill-grid">${items.map(c=>`<button type="button" class="pill" data-id="${c.id}">${c.label}</button>`).join('')}</div>`;
+  }).join('');
+  container.querySelectorAll('.pill').forEach(btn=>{
+    btn.addEventListener('click', ()=>togglePill(btn));
+  });
+}
+
+function togglePill(btn){
+  const id = btn.dataset.id;
+  if(selected.has(id)){
+    selected.delete(id);
+    btn.classList.remove('selected');
+  } else {
+    selected.add(id);
+    btn.classList.add('selected');
+  }
+  document.getElementById('countBadge').textContent = selected.size + (selected.size===1 ? ' concern geselecteerd' : ' concerns geselecteerd');
+  document.getElementById('showResultsBtn').disabled = selected.size===0;
+  document.getElementById('results').style.display = 'none';
+}
+
+function dotsFor(score){
+  return '●●●●●'.slice(0,0) + ('●'.repeat(score)) + '○'.repeat(3-score);
+}
+
+function computeResults(){
+  const ids = [...selected];
+  const scored = treatments.map(t=>{
+    let score = 0;
+    const matched = [];
+    ids.forEach(cid=>{
+      const c = concerns.find(x=>x.id===cid);
+      const s = c.scores[t.id];
+      score += s;
+      if(s>0) matched.push({label:c.label, strength:s});
+    });
+    matched.sort((a,b)=>b.strength-a.strength);
+    return {...t, score, matched, maxScore: ids.length*3};
+  });
+  scored.sort((a,b)=>b.score-a.score);
+  return scored;
+}
+
+function renderResults(){
+  const scored = computeResults();
+  const top = scored[0];
+  const rest = scored.slice(1);
+
+  const topHolder = document.getElementById('topPickHolder');
+  topHolder.innerHTML = `
+    <div class="top-pick" style="background:${top.color};">
+      <span class="tag">${top.tag}</span>
+      <h3>${top.name}</h3>
+      <div class="works-with">Werkt met ${top.worksWith} &middot; ${top.mainGoal}</div>
+      <p class="explain">${top.explain}</p>
+      <div class="result-box">
+        <b>Verwacht resultaat</b>
+        ${top.result}
+      </div>
+      ${top.matched.length ? `<div class="matched-list">${top.matched.map(m=>`<span class="matched-chip">${m.label} ${'●'.repeat(m.strength)}${'○'.repeat(3-m.strength)}</span>`).join('')}</div>` : ''}
+      <p style="margin:16px 0 0;"><a class="cta-btn" href="${BOOKING_URL}" target="_blank" rel="noopener noreferrer">Boek je gratis consult</a></p>
+    </div>
+  `;
+
+  const comboHolder = document.getElementById('comboNoteHolder');
+  const jointTop = scored.filter(t => t.score === top.score);
+  const second = rest[0];
+  if(top.score > 0 && jointTop.length > 1){
+    const names = jointTop.map(t => `<b>${t.name} (${t.tag})</b>`).join(', ');
+    comboHolder.innerHTML = `<div class="combo-note">Jouw skin concerns matchen precies even goed met ${names}. Bespreek tijdens je gratis consult welke behandeling, of combinatie, het beste bij je past.</div>`;
+  } else if(second && top.score > 0 && (top.score - second.score) <= 1){
+    comboHolder.innerHTML = `<div class="combo-note">Jouw skin concerns matchen sterk met zowel <b>${top.name} (${top.tag})</b> als <b>${second.name} (${second.tag})</b>. Bespreek tijdens je gratis consult of een combinatie een optie is.</div>`;
+  } else {
+    comboHolder.innerHTML = '';
+  }
+
+  const otherHolder = document.getElementById('otherPicksHolder');
+  otherHolder.innerHTML = rest.map(t=>{
+    const pct = t.maxScore>0 ? Math.round((t.score/t.maxScore)*100) : 0;
+    return `
+      <div class="other-card">
+        <span class="tag-dot"><span class="dot" style="background:${t.color};"></span>${t.tag}</span>
+        <h4>${t.name}</h4>
+        <div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%; background:${t.color};"></div></div>
+        <p>${t.mainGoal}</p>
+        <a class="cta-link" href="${BOOKING_URL}" target="_blank" rel="noopener noreferrer">Boek gratis consult</a>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderReference(){
+  const refGrid = document.getElementById('refGrid');
+  refGrid.innerHTML = treatments.map(t=>`
+    <div class="ref-card" style="background:${t.color};">
+      <span class="tag">${t.tag}</span>
+      <h5>${t.name}</h5>
+      <p>${t.explain}</p>
+      <div class="works">Werkt met: ${t.worksWith}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('compareBody').innerHTML = treatments.map(t=>`
+    <tr><td>${t.name}</td><td>${t.worksWith}</td><td>${t.mainGoal}</td></tr>
+  `).join('');
+
+  document.getElementById('matrixBody').innerHTML = concerns.map(c=>`
+    <tr>
+      <td>${c.label}</td>
+      <td class="dots">${dotsForMatrix(c.scores.rejuran)}</td>
+      <td class="dots">${dotsForMatrix(c.scores.profhilo)}</td>
+      <td class="dots">${dotsForMatrix(c.scores.structura)}</td>
+      <td class="dots">${dotsForMatrix(c.scores.sculptra)}</td>
+    </tr>
+  `).join('');
+}
+
+function dotsForMatrix(score){
+  if(score===0) return 'n.v.t.';
+  return '●'.repeat(score);
+}
+
+document.getElementById('showResultsBtn').addEventListener('click', renderResults);
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  selected.clear();
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('selected'));
+  document.getElementById('countBadge').textContent = '0 concerns geselecteerd';
+  document.getElementById('showResultsBtn').disabled = true;
+  document.getElementById('results').style.display = 'none';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+renderPills();
+renderReference();
+</script>
+</body>
+</html>
